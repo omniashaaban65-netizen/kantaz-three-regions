@@ -294,7 +294,7 @@ window.addEventListener('keydown', (e) => {
   const k = KEYMAP[e.code];
   if (k) {
     if (S.screen === 'play') e.preventDefault();
-    if (!keys[k] && k === 'up') jumpPressed = true;
+    if (!keys[k] && (k === 'up' || k === 'action')) jumpPressed = true;
     keys[k] = true;
   }
 });
@@ -306,7 +306,7 @@ let jumpPressed = false;
 
 document.querySelectorAll('.tbtn').forEach((btn) => {
   const k = btn.getAttribute('data-key');
-  const on = (ev) => { ev.preventDefault(); if (!keys[k] && k === 'up') jumpPressed = true; keys[k] = true; btn.classList.add('down'); };
+  const on = (ev) => { ev.preventDefault(); if (!keys[k] && (k === 'up' || k === 'action')) jumpPressed = true; keys[k] = true; btn.classList.add('down'); };
   const off = (ev) => { ev.preventDefault(); keys[k] = false; btn.classList.remove('down'); };
   btn.addEventListener('pointerdown', on);
   btn.addEventListener('pointerup', off);

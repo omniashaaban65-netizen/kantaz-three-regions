@@ -378,7 +378,7 @@ function buildForest() {
     tip: 'اقفز بين الأشجار واجمع أوراق الحكمة حتى البوابة'
   };
   // أرضية بأخاديد
-  [[0, 640], [740, 1240], [1340, 1960], [2060, 2680], [2780, 3240]].forEach((s) => {
+  [[0, 700], [780, 1500], [1580, 2400], [2480, 3240]].forEach((s) => {
     w.platforms.push({ x: s[0], y: 470, w: s[1] - s[0], h: 90, kind: 'ground' });
   });
   // فروع الأشجار
@@ -397,9 +397,9 @@ function buildForest() {
   w.hazards.push(haz(1000, 300, 44, 34, 'bee', { amp: 90, spd: 1.2, range: 300, vx: -110 }));
   w.hazards.push(haz(1560, 340, 44, 34, 'bee', { amp: 60, spd: 1.9, range: 240, vx: -120 }));
   w.hazards.push(haz(2260, 300, 44, 34, 'bee', { amp: 80, spd: 1.4, range: 280, vx: -105 }));
-  w.hazards.push(haz(1180, 440, 46, 30, 'snake', { range: 150, spd: 1.1 }));
-  w.hazards.push(haz(1880, 440, 46, 30, 'snake', { range: 170, spd: 0.9 }));
-  w.hazards.push(haz(2540, 440, 46, 30, 'snake', { range: 130, spd: 1.3 }));
+  w.hazards.push(haz(1180, 440, 46, 30, 'snake', { range: 110, spd: 0.8 }));
+  w.hazards.push(haz(1880, 440, 46, 30, 'snake', { range: 120, spd: 0.7 }));
+  w.hazards.push(haz(2540, 440, 46, 30, 'snake', { range: 100, spd: 0.9 }));
   [[700, 442], [1980, 442], [2790, 442]].forEach((t) => w.hazards.push(haz(t[0], t[1], 34, 28, 'thorn')));
   return w;
 }
@@ -612,7 +612,7 @@ function updateHazards(dt) {
 function hurtPlayer(fromX) {
   if (S.invuln > 0) return;
   S.lives--;
-  S.invuln = 1.6;
+  S.invuln = 2.0;
   S.shake = 12;
   sfx.hurt();
   floatText(S.p.x + 20, S.p.y - 10, 'آخ!', '#ffd0d6');
@@ -645,7 +645,7 @@ function updatePickups(dt) {
   }
   for (let i = 0; i < w.hazards.length; i++) {
     const h = w.hazards[i];
-    const box = { x: h.x + 6, y: h.y + 6, w: h.w - 12, h: h.h - 12 };
+    const box = { x: h.x + 9, y: h.y + 9, w: h.w - 18, h: h.h - 18 };
     if (hit(p, box)) hurtPlayer(h.x + h.w / 2);
   }
 }
@@ -1380,7 +1380,7 @@ function stepGame(dt) {
   }
   // البوابة
   const g = w.goal;
-  const gb = { x: g.x + 6, y: g.y + 6, w: g.w - 12, h: g.h - 12 };
+  const gb = { x: g.x + 4, y: g.y - 100, w: g.w - 8, h: g.h + 100 };
   if (hit(p, gb)) reachGoal();
   hudClock += dt;
   if (hudClock > 0.12) { hudClock = 0; updateHud(); }

@@ -580,6 +580,7 @@ function updatePlayer(dt) {
   }
 
   // الحركة الرسومية
+  if (p.onGround) { p.safeX = p.x; p.safeY = p.y - 6; }
   p.anim += dt * (Math.abs(p.vx) > 20 ? 9 : 3);
   if (p.y > H - 60 && w.swim) p.y = H - 60;
 }
@@ -1370,9 +1371,11 @@ function stepGame(dt) {
   updateFloats(dt);
   // سقوط في الحفرة
   if (!w.swim && p.y > H + 40) {
-    p.x = Math.max(30, p.x - 120);
-    p.y = 200; p.vy = 0; p.vx = 0;
+    p.x = (p.safeX === undefined ? Math.max(30, p.x - 120) : p.safeX);
+    p.y = (p.safeY === undefined ? 200 : p.safeY);
+    p.vx = 0; p.vy = 0;
     loseLife('احترس من الحفرة!');
+    S.invuln = Math.max(S.invuln, 1.5);
     if (S.screen !== 'play') return;
   }
   // البوابة
